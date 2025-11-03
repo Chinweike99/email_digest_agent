@@ -1,0 +1,26 @@
+{
+  "name": "Email Digest Agent",
+  "description": "Summarizes unread emails and posts digests to Telex every 10 hours.",
+  "url": "https://your-agent-domain.com/api",
+  "provider": {
+    "organization": "Email Digest Inc.",
+    "url": "https://your-agent-domain.com"
+  },
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["application/json", "text/plain"],
+  "skills": [
+    {
+      "id": "email_digest_1",
+      "name": "Email Digest Summary",
+      "description": "Fetch unread emails, summarize with Gemini AI, and post digest to Telex.",
+      "inputModes": ["text/plain"],
+      "outputModes": ["text/plain"]
+    }
+  ]
+}
