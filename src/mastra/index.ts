@@ -224,6 +224,7 @@ export const mastra = new Mastra({
     },
   },
   server: {
+    host: '0.0.0.0',
     port: 4000,
     build: {
       openAPIDocs: true,
