@@ -225,7 +225,7 @@ export const mastra = new Mastra({
   },
   server: {
     host: '0.0.0.0',
-    port: 4000,
+    port: process.env.PORT ? Number(process.env.PORT) : 4000,
     build: {
       openAPIDocs: true,
       swaggerUI: true,
@@ -233,3 +233,6 @@ export const mastra = new Mastra({
     apiRoutes: [healthCheckRoute, triggerDigestRoute, wellKnownAgentRoute],
   },
 });
+
+
+console.log(`✅ Health check available at http://0.0.0.0:${process.env.PORT || 4000}/api/health`);
