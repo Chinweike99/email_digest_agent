@@ -14,7 +14,7 @@
       "position": [500, -100],
       "type": "a2a/mastra-a2a-node",
       "typeVersion": 1,
-      "url": "http://localhost:4000/api"
+      "url": "http://localhost:4000/a2a/agent/emailDigestAgent"
     }
   ],
   "pinData": {},
