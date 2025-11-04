@@ -122,6 +122,20 @@ import { emailDigestAgent } from './agents/email-digest-agent';
 import { registerApiRoute } from '@mastra/core/server';
 import { DigestService } from './services/digest.service';
 
+
+const healthCheckRoute = registerApiRoute('/health', {
+  method: 'GET',
+  handler: async (c) => {
+    return c.json({ 
+      status: 'healthy',
+      timestamp: new Date().toISOString(),
+      service: 'email-digest-agent'
+    });
+  },
+});
+
+
+
 // Register custom API route for manual digest trigger
 const triggerDigestRoute = registerApiRoute('/trigger-digest', {
   method: 'POST',
@@ -215,6 +229,6 @@ export const mastra = new Mastra({
       openAPIDocs: true,
       swaggerUI: true,
     },
-    apiRoutes: [triggerDigestRoute, wellKnownAgentRoute],
+    apiRoutes: [healthCheckRoute, triggerDigestRoute, wellKnownAgentRoute],
   },
 });
