@@ -121,6 +121,7 @@ import { LibSQLStore } from '@mastra/libsql';
 import { emailDigestAgent } from './agents/email-digest-agent';
 import { registerApiRoute } from '@mastra/core/server';
 import { DigestService } from './services/digest.service';
+import { a2aAgentRoute } from './routes/a2a-agent';
 
 
 const healthCheckRoute = registerApiRoute('/health', {
@@ -230,7 +231,7 @@ export const mastra = new Mastra({
       openAPIDocs: true,
       swaggerUI: true,
     },
-    apiRoutes: [healthCheckRoute, triggerDigestRoute, wellKnownAgentRoute],
+    apiRoutes: [a2aAgentRoute, healthCheckRoute, triggerDigestRoute, wellKnownAgentRoute],
   },
 });
 
